@@ -1,45 +1,42 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
-
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  const navigate = useNavigate()   // ✅ ADD THIS
-
-  const handleLogin = (e) => {     // ✅ UPDATE THIS FUNCTION HERE
+  const handleLogin = (e) => {
     e.preventDefault()
 
-    if(email === "admin@gmail.com" && password === "1234"){
-      navigate("/home")            // ✅ REDIRECT
+    if (email === "ritesh@gmail.com" && password === "1234") {
+      alert("Login Successful ✅")
+      window.location.href = "/home"
     } else {
-      alert("Invalid Credentials")
+      alert("Invalid Credentials ❌")
     }
   }
 
   return (
-    <div style={{textAlign:'center', marginTop:'100px'}}>
+    <div style={{ textAlign: 'center', marginTop: '100px' }}>
       <h2>Login Page</h2>
 
-      <form onSubmit={handleLogin}>   {/* ✅ CONNECT HERE */}
-        
-        <input 
+      <form onSubmit={handleLogin}>
+        <input
           type="email"
           placeholder="Enter Email"
           value={email}
-          onChange={(e)=>setEmail(e.target.value)}
-        /><br/><br/>
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <br /><br />
 
-        <input 
+        <input
           type="password"
           placeholder="Enter Password"
           value={password}
-          onChange={(e)=>setPassword(e.target.value)}
-        /><br/><br/>
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <br /><br />
 
         <button type="submit">Login</button>
-
       </form>
     </div>
   )
